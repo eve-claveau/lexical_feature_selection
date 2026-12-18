@@ -3,7 +3,7 @@ This tool acts as a first pass filter on Open Alex articles, to reduce the amoun
 
 It takes as input a large amount of LLM-classified articles (we ran it on 846536) to extract n-grams (1 to 3) based on titles and abstracts. It then determines the log-likelihood ratio score of each gram (based on King, Lam and Robert's methodology), which isolates terms strongly discriminatory between positive and negative. We finally greedily output a filter of words that cover a minimum percentage of all ground truth positives (for example, aiming to cover 90% of all articles that were classified on migration). This filter can then be applied to the set of articles we wish to reduce the size of.
 
-We tested a filter created for articles on migration on a random sample of 3,900 unclassified article, and it achieved a volume reduction of around 1/3. After classifying them, we got the following metrics:
+We tested a filter created for articles on migration on a random sample of 3,900 unclassified articles, and it achieved a volume reduction of around 1/3. After classifying them, we got the following metrics:
 
 |Predicted \\ Actual | Positive | Negative |
 |----------------|----------|----------|
