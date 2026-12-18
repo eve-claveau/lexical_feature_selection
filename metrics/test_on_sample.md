@@ -1,15 +1,11 @@
 Test on 3 900 articles sampled randomly, applied the keyword filters and classified on Nibi.
 
-# Confusion 
-|Predicted \ Actual | Positive | Negative |
+|Actual \\ Predicted | Positive | Negative |
 |----------------|----------|----------|
-| **Positive** | 1194 | 1279 |
-| **Negative** | 85 | 1349 | 
+| **Positive** | 1106 | 148 |
+| **Negative** | 366 | 2287 | 
 
-Precision: 0.4828
-Recall: 0.9335
-Accuracy: 0.65
-
-Volume reduction: 0.33
-
+Precision: 0.75
+Recall: 0.88
+Accuracy: 0.868
 
