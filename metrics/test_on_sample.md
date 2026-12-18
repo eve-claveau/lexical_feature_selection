@@ -1,7 +1,7 @@
 Test on 3 900 articles sampled randomly, applied the keyword filters and classified on Nibi.
 
 # Confusion 
-|Actual \\ Predicted | Positive | Negative |
+|Predicted \ Actual | Positive | Negative |
 |----------------|----------|----------|
 | **Positive** | 1194 | 1279 |
 | **Negative** | 85 | 1349 | 
