@@ -1,5 +1,5 @@
 # Lexical Feature Selection
-This tool acts as a first pass filter on Open Alex articles, to reduce the amount of articles that sent to zero-shot LLM classification.
+This tool acts as a first pass filter on Open Alex articles, to reduce the amount of articles sent to zero-shot LLM classification.
 
 It takes as input a large amount of LLM-classified articles (we ran it on 846536) to extract n-grams (1 to 3) based on titles and abstracts. It then determines the log-likelihood ratio score of each gram (based on [King, Lam and Robert's methodology](references/Computer-Assisted Keyword and Document Set Discovery from Unstructured Text - King-ComputerAssistedKeywordDocument-2017.pdf)), which isolates terms strongly discriminatory between positive and negative. We finally greedily output a filter of words that cover a minimum percentage of all ground truth positives (for example, aiming to cover 90% of all articles that were classified on migration). This filter can then be applied to the set of articles we wish to reduce the size of.
 
