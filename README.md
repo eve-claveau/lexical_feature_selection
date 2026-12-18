@@ -1,8 +1,17 @@
 # Lexical Feature Selection
 This tool acts as a first pass filter on Open Alex articles, to reduce the amount of articles sent to zero-shot LLM classification.
 
-It takes as input a large amount of LLM-classified articles (we ran it on 846536) to extract n-grams (1 to 3) based on titles and abstracts. It then determines the log-likelihood ratio score of each gram (based on King, Lam and Robert's methodology), which isolates terms strongly discriminatory between positive and negative. We finally greedily output a filter of words that cover a minimum percentage of all ground truth positives (for example, aiming to cover 90% of all articles that were classified on reproduction). This filter can then be applied to the set of articles we wish to reduce the size of.
+It takes as input a large amount of LLM-classified articles (we ran it on 846,536) to extract n-grams (1 to 3) based on titles and abstracts. It then determines the log-likelihood ratio score of each gram (based on King, Lam and Robert's methodology), which isolates terms strongly discriminatory between positive and negative. We finally greedily output a filter of words that cover a minimum percentage of all ground truth positives (for example, aiming to cover 90% of all articles that were classified on reproduction). This filter can then be applied to the set of articles we wish to reduce the size of.
 
+We tested a filter created for articles on migration on a random sample of 3,900 unclassified articles, and it achieved a volume reduction of 62.32%. After classifying them, we got the following metrics:
+|Actual \\ Predicted | Positive | Negative |
+|----------------|----------|----------|
+| **Positive** | 1106 | 148 |
+| **Negative** | 366 | 2287 | 
+
+Precision: 0.75
+Recall: 0.88
+Accuracy: 0.868
 ## Dependencies
 Install the requirements with:
 ```bash
@@ -19,7 +28,7 @@ From the repository root, run:
 ```bash
 python3 multilingual_klr.py <path_to_classified_csv> <percentage_to_cover> <minimum_lift_ratio>
 ```
-For example:
+For example
 ```
 python3 multilingual_klr.py data/all_classified.csv 90 2.0
 ```
