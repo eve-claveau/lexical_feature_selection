@@ -10,6 +10,6 @@ Precision: 0.4828
 Recall: 0.9335
 Accuracy: 0.65
 
-Volume reduction: 0,33
+Volume reduction: 0.33
 
 
